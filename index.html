@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information and Enrollment System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Student Information and Enrollment System</h1>
+    </header>
+
+    <main>
+        <!-- Input component: collects student and enrollment data -->
+        <section class="card">
+            <form id="enrollmentForm" novalidate>
+                <fieldset>
+                    <legend>Student Information</legend>
+
+                    <label for="studentId">Student ID</label>
+                    <input type="text" id="studentId" placeholder="e.g. 2026-001" required>
+                    <small class="error-message" id="studentIdError"></small>
+
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="e.g. Juan Dela Cruz" required>
+                    <small class="error-message" id="fullNameError"></small>
+
+                    <label for="course">Course</label>
+                    <input type="text" id="course" placeholder="e.g. BS Information Technology" required>
+                    <small class="error-message" id="courseError"></small>
+
+                    <label for="yearLevel">Year Level</label>
+                    <select id="yearLevel" required>
+                        <option value="">Select year level</option>
+                        <option>First Year</option>
+                        <option>Second Year</option>
+                        <option>Third Year</option>
+                        <option>Fourth Year</option>
+                    </select>
+                    <small class="error-message" id="yearLevelError"></small>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Enrollment Information</legend>
+
+                    <label for="subjectName">Subject Name</label>
+                    <input type="text" id="subjectName" placeholder="e.g. Introduction to Computing" required>
+                    <small class="error-message" id="subjectNameError"></small>
+
+                    <label for="enrollmentStatus">Enrollment Status</label>
+                    <select id="enrollmentStatus" required>
+                        <option value="">Select status</option>
+                        <option>Enrolled</option>
+                        <option>Pending</option>
+                    </select>
+                    <small class="error-message" id="enrollmentStatusError"></small>
+                </fieldset>
+
+                <button type="submit">Submit</button>
+                <button type="reset" class="secondary">Clear</button>
+            </form>
+        </section>
+
+        <!-- Output component: displays the combined record -->
+        <section class="card" aria-live="polite">
+            <p id="emptyMessage">No record yet. Fill out the form and click Submit.</p>
+
+            <div id="studentRecord" hidden>
+                <h2>Student Information</h2>
+                <dl>
+                    <dt>Student ID</dt>      <dd id="displayStudentId"></dd>
+                    <dt>Full Name</dt>       <dd id="displayFullName"></dd>
+                    <dt>Course</dt>          <dd id="displayCourse"></dd>
+                    <dt>Year Level</dt>      <dd id="displayYearLevel"></dd>
+                </dl>
+
+                <h2>Enrollment Information</h2>
+                <dl>
+                    <dt>Subject Name</dt>      <dd id="displaySubjectName"></dd>
+                    <dt>Enrollment Status</dt> <dd><span id="displayEnrollmentStatus"></span></dd>
+                </dl>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

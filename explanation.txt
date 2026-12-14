@@ -1,0 +1,5 @@
+The student information component collects the Student ID, Full Name, Course, and Year Level, 
+while the enrollment component collects the Subject Name and Enrollment Status. Both components are part of one form, so their data is submitted together.
+ When the user clicks Submit, JavaScript first checks that all required fields are filled in. 
+It then passes the values from both components to a single record section, where the student's details appear together with their enrollment status. 
+This shows integration because two sets of information are shared and presented through one interface.
